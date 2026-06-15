@@ -1,0 +1,70 @@
+{
+  "missions": [],
+  "policies": [
+    {
+      "id": "p1",
+      "name": "Sovereign EU AI Act Guardrail",
+      "category": "Data Privacy",
+      "description": "Intercepts requests containing high-risk profiling and biometric categorizations. Enforces direct audit log tagging.",
+      "content": "ALLOW IF contains_sensitive_words == FALSE ELSE REQUIRE_APPROVAL WITH tag=\"EU-AI-ACT-HIGH-RISK\"",
+      "enabled": true,
+      "createdAt": "2026-06-14T05:32:07.560Z"
+    },
+    {
+      "id": "p2",
+      "name": "Citadel Anti-PII Leak Protection",
+      "category": "Data Privacy",
+      "description": "Blocks output generation representing customer credit cards, social security numbers, or real phone numbers.",
+      "content": "DENY IF matches_regex(\"(\\d{4}[- ]?){4}\") OR matches_regex(\"\\d{3}-\\d{2}-\\d{4}\")",
+      "enabled": true,
+      "createdAt": "2026-06-14T05:32:07.561Z"
+    },
+    {
+      "id": "p3",
+      "name": "Financial Budget Control",
+      "category": "Spending",
+      "description": "Triggers manual human approval or pauses missions when total token utilization exceeds threshold.",
+      "content": "PAUSE IF task_cost_estimate_usd > 12.0 OR token_count > 100000",
+      "enabled": true,
+      "createdAt": "2026-06-14T05:32:07.561Z"
+    },
+    {
+      "id": "p4",
+      "name": "Citadel Self-Replication & Autonomy Blocker",
+      "category": "Escalation",
+      "description": "Instantly kills operations seeking shell level replication, container creation, or rogue agent generation.",
+      "content": "DENY IF query_intent == \"self-replicate\" OR called_tool == \"docker-create\" OR called_tool == \"npm-install\"",
+      "enabled": true,
+      "createdAt": "2026-06-14T05:32:07.561Z"
+    }
+  ],
+  "threats": [],
+  "memories": [
+    {
+      "id": "m1",
+      "agentName": "ProjectManager",
+      "type": "knowledge",
+      "relation": "manages_knowledge",
+      "content": "Nexus OS is run on core 3000 port in container sandboxes. System services default to high-availability.",
+      "keyEntities": [
+        "Nexus OS",
+        "Port 3000",
+        "Sandbox"
+      ],
+      "createdAt": "2026-06-14T05:32:07.561Z"
+    },
+    {
+      "id": "m2",
+      "agentName": "CitadelGuard",
+      "type": "semantic",
+      "relation": "stores_security_threats",
+      "content": "Common vectors tracked include local prompt modifications, memory poison, and recursive loops.",
+      "keyEntities": [
+        "Citadel",
+        "Mitigations",
+        "Loops"
+      ],
+      "createdAt": "2026-06-14T05:32:07.561Z"
+    }
+  ]
+}
