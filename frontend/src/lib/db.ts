@@ -2,8 +2,8 @@
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 
-// Define DB path in the workspace root
-const DB_PATH = path.join(process.cwd(), 'database.db');
+// Define DB path in the databases directory
+const DB_PATH = path.join(process.cwd(), '..', 'databases', 'database.db');
 
 declare global {
   // @ts-ignore

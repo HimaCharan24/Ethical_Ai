@@ -277,7 +277,7 @@ export default function MissionIntakePage() {
       return {
         step: idx,
         delay: idx * latencyInterval,
-        artifact: artifactName,
+        artifact: artifactName as string | null,
         status: `Verifying step ${idx + 1}...`
       };
     });

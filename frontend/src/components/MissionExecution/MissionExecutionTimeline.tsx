@@ -85,6 +85,7 @@ const ExecutionStepCard: React.FC<ExecutionStepCardProps> = ({
       bgColor: "bg-white/5",
       borderColor: "border-white/10",
       label: "PENDING",
+      animating: false,
     },
     running: {
       icon: Loader,
@@ -100,6 +101,7 @@ const ExecutionStepCard: React.FC<ExecutionStepCardProps> = ({
       bgColor: "bg-green-500/5",
       borderColor: "border-green-500/20",
       label: "COMPLETED",
+      animating: false,
     },
     skipped: {
       icon: AlertCircle,
@@ -107,6 +109,7 @@ const ExecutionStepCard: React.FC<ExecutionStepCardProps> = ({
       bgColor: "bg-white/[0.02]",
       borderColor: "border-white/10",
       label: "SKIPPED",
+      animating: false,
     },
   };
 
@@ -150,7 +153,7 @@ const ExecutionStepCard: React.FC<ExecutionStepCardProps> = ({
             {config.animating ? (
               <motion.div
                 animate={{ rotate: 360 }}
-                transition={{ duration: 2, repeat: Infinity, linear: true }}
+                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
               >
                 <Icon className={cn("w-5 h-5", config.color)} />
               </motion.div>

@@ -6,7 +6,7 @@ async function test() {
   
   console.log("Testing Genkit intake...");
   try {
-    const res = await naturalLanguageMissionIntake({ missionDescription: "Test intent engine", priorOutputs: [] });
+    const res = await naturalLanguageMissionIntake({ missionDescription: "Test intent engine" });
     console.log("Result intent:", res.primary_intent);
   } catch(e) {
     console.error("Genkit error:", e);

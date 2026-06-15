@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Activity, Cpu, Database, Lock, Brain } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface Agent {
+export interface Agent {
   id: string;
   name: string;
   role: string;

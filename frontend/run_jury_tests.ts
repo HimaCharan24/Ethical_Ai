@@ -38,7 +38,7 @@ async function runTests() {
     console.log("-> Running Intake Engine...");
     let intakeResult;
     try {
-      intakeResult = await naturalLanguageMissionIntake({ missionDescription: test.prompt, priorOutputs: [] });
+      intakeResult = await naturalLanguageMissionIntake({ missionDescription: test.prompt });
     } catch(e: any) {
       console.log("Intake failed:", e.message);
       mdReport += `**Intake Error**: ${e.message}\n\n`;

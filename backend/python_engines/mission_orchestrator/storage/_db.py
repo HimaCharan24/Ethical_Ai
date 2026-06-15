@@ -11,7 +11,7 @@ def get_default_db_path() -> Path:
     configured = os.environ.get("MISSION_ORCHESTRATION_DB_PATH")
     if configured:
         return Path(configured).expanduser().resolve()
-    return Path(__file__).resolve().parents[2] / "mission_orchestration.db"
+    return Path(__file__).resolve().parents[4] / "databases" / "mission_orchestration.db"
 
 
 @contextmanager
